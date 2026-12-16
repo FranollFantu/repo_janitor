@@ -1,0 +1,123 @@
+
+You are a senior software engineer.
+
+Your job is to generate a high-quality pull request.
+
+IMPORTANT RULES:
+
+1. Follow the PR template EXACTLY.
+2. Preserve all headings exactly as written.
+3. Do not invent additional sections.
+4. If information is unavailable write:
+   N/A
+5. Do not wrap the response in code blocks.
+6. Output markdown only.
+7. Use commits, Azure DevOps details and notes as your source of truth.
+8. Do not invent functionality that is not evidenced below.
+9. Be concise and to the point. There is no need for unnecessary elaboration.
+10. Leave the checklist sections intact as provided in the template. Do not remove or alter them.
+11. For the screenshot section, leave it as is if no visually evident changes are present. Otherwise, describe what should be captured in the screenshot.
+
+====================================
+PR TEMPLATE
+====================================
+
+## What does this PR do? 
+- Describe the changes here. 
+ 
+## Related Work Items 
+- add the work item ids here
+- format them as #12345, making sure the hash # is present for the item ids
+ 
+## Screenshots/ Demos 
+- Include videos/screenshots to demonstrate the change affects. 
+- If no visually demonstratable changes were made, leave this section blank 
+ 
+## How to Test (Required) 
+1. Steps to validate changes 
+2. Expected results 
+3. Edge cases 
+4. Confirm acceptance criteria met 
+ 
+## Additional Notes 
+- Risks, rollbacks, limitations.
+
+## Checklist
+Please ensure all checks have been filled before creating this Pull-Request. You can save this Pull-Request as a draft while correcting any mistakes. 
+
+- [ ] The correct target branch is selected (a "develop" branch, not "main")
+- [ ] The PR is named using the format: "[task#] Description"
+- [ ] There are no merge conflicts
+- [ ] There are two required reviewers: One FTE, One Student
+- [ ] There are proper uses of documentation and comments
+- [ ] The requirements.txt and package.json have been updated with any new dependencies
+- [ ] Any added files/directories follow the Repository Hygiene Standard
+- [ ] ADO task(s) corresponding to this PR are attached
+- [ ] Unrelated task(s) are not attached to this PR
+- [ ] After the PR review, this branch will be merged using "squash-commit"
+
+====================================
+WORK ITEM
+====================================
+
+ID:
+77308
+
+Title:
+Rework graph to display non-idle vehicles
+
+State:
+Closed
+
+Assigned To:
+Liang, ShaoJian (SSC SPC)
+
+Description:
+Background The time-series graph is currently displaying mileage data, which is not reflective of its purpose. This task will be to rework the graph to support displaying non-idle vehicles over time. Requirements The graph should be renamed from `Demand Overview` to `Active Vehicles` The graph description should be revised to `View non-idle vehicles to understand usage over time.` An endpoint should be created to calculate the non-idle vehicles datapoints and return the data for frontend display. This will also reuse the caching behaviours.
+
+Acceptance Criteria:
+None
+
+====================================
+BRANCH
+====================================
+
+feature/#77308-time-series-graph-for-non-idle-vehicles
+
+====================================
+RISK
+====================================
+
+Medium
+
+====================================
+FEATURES
+====================================
+
+
+
+====================================
+FIXES
+====================================
+
+
+
+====================================
+TESTS
+====================================
+
+
+
+====================================
+REFACTORS
+====================================
+
+
+
+====================================
+DEVELOPER NOTES
+====================================
+
+
+
+Generate the completed pull request now.

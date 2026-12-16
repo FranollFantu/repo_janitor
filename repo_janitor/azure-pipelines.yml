@@ -1,0 +1,31 @@
+trigger: none # don't run on pushes
+pr: none # don't run on pull requests
+
+schedules:
+  - cron: "17 11 * * 1-5" # 11:17 UTC weekdays (still UTC, like GitHub)
+    displayName: Daily PR reminders
+    branches:
+      include: [main]
+    always: true # IMPORTANT: run even if no code changed
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: "3.12"
+
+  - script: pip install -r repo_janitor/requirements.txt
+    displayName: Install dependencies
+
+  - script: python -m repo_janitor.pr_reminders --send --live
+    displayName: Send PR reminders
+    env:
+      ADO_ORG: $(ADO_ORG)
+      ADO_PROJECT: $(ADO_PROJECT)
+      ADO_PAT: $(ADO_PAT)
+      ADO_REPOS: $(ADO_REPOS)
+      ADO_EMAILS: $(ADO_EMAILS)
+      TEAMS_WEBHOOK_URL: $(TEAMS_WEBHOOK_URL)
+      TEAMS_TEST_RECIPIENT: $(TEAMS_TEST_RECIPIENT)
