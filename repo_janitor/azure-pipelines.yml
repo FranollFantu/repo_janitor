@@ -1,6 +1,13 @@
 trigger: none # don't run on pushes
 pr: none # don't run on pull requests
 
+parameters: # shown when you click "Run pipeline"
+  - name: mode
+    displayName: "preview = only the test recipient, live = DM everyone"
+    type: string
+    default: preview
+    values: [preview, live]
+
 schedules:
   - cron: "17 11 * * 1-5" # 11:17 UTC weekdays (still UTC, like GitHub)
     displayName: Daily PR reminders
@@ -19,7 +26,13 @@ steps:
   - script: pip install -r repo_janitor/requirements.txt
     displayName: Install dependencies
 
-  - script: python -m repo_janitor.pr_reminders --send --live
+  # The schedule always sends for real; a manual run sends whatever mode was picked.
+  - script: |
+      LIVE=""
+      if [ "$(Build.Reason)" = "Schedule" ] || [ "${{ parameters.mode }}" = "live" ]; then
+        LIVE="--live"
+      fi
+      python -m repo_janitor.pr_reminders --send $LIVE
     displayName: Send PR reminders
     env:
       ADO_ORG: $(ADO_ORG)
